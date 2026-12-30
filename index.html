@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>민병찬 포트폴리오</title>
+<meta name="description" content="CX·플랫폼 운영 담당자 민병찬의 포트폴리오. 고객 문의에서 문제를 찾고, 해결할 시스템까지 직접 만든 프로젝트를 담았습니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08090a">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{color-scheme:dark;--bg:#08090a;--ink:#f7f8f8;--txt:#d0d6e0;--mut:#8f949d;--line:#ffffff17;--up:#141516;--ease:cubic-bezier(.25,.46,.45,.94)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{font-weight:590;letter-spacing:-.022em;line-height:1.3}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}:focus-visible{outline:2px solid #8fa8ff;outline-offset:4px;border-radius:4px}
+.w{max-width:1204px;margin:auto;padding-inline:24px}.xl{font-size:clamp(31px,4vw,48px);line-height:1.24;letter-spacing:-.03em;font-weight:560}.dim{color:var(--mut)}
+/* 들어올 때 한 번만 차례로 떠오른다 */
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.in-up{animation:up .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*40ms)}
+
+/* 상단 메뉴 */
+.head{position:sticky;top:0;z-index:5;background:#08090ad9;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.head .w{display:flex;align-items:center;gap:26px;height:72px}.head a{font-size:15px;color:var(--mut);padding:10px 0;transition:color .1s}.head a:hover,.head a[aria-current]{color:var(--ink)}.head a[aria-current]{font-weight:560}.head .logo{font-size:18px;font-weight:620;color:var(--ink);margin-right:auto}
+.pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#e6e6e6;color:#08090a;font-weight:560;font-size:15px;transition:background .15s,transform .15s}.pill:hover{background:#fff}.pill:active{transform:scale(.97)}.pill.ghost{background:#ffffff14;color:var(--ink)}.pill.ghost:hover{background:#ffffff24}.head .pill{min-height:36px;padding:0 15px;color:#08090a}
+
+/* 첫 화면과 카드 */
+.hero{position:sticky;top:72px;display:grid;grid-template-columns:auto minmax(0,680px);justify-content:space-between;gap:48px;align-items:center;height:calc(100svh - 190px);min-height:480px;max-height:780px}.hi h1{font-size:clamp(38px,5.2vw,68px);line-height:1.18;letter-spacing:-.04em;font-weight:600}.hi p{margin-top:28px;font-size:17px;color:var(--mut)}.hi b{color:var(--ink);font-weight:600;margin-right:12px}
+.path{list-style:none;margin:0;padding:0;align-self:stretch;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:end;transform-origin:50% 100%}.path{position:relative}.path p{position:absolute;left:0;bottom:78%;max-width:calc(50% - 8px);margin:0;color:var(--mut)}.path i{display:inline-block;font-style:normal;font-weight:400;margin-left:5px;transition:transform .15s}.path a:hover i{transform:translateX(3px)}.path a{display:flex;flex-direction:column;height:100%}.path li{height:64%;font-size:14px;line-height:1.5;color:var(--mut)}.path li:nth-child(2){height:75%}.path li:nth-child(3){height:86%}.path li:nth-child(4){height:97%}.path b{color:var(--ink);font-size:17px;font-weight:600;letter-spacing:-.02em}.path img{flex:1;min-height:0;width:100%;object-fit:cover;margin-top:12px;border-radius:6px 6px 0 0;filter:grayscale(1) contrast(1.05) brightness(.85);transition:filter .3s}.path li:last-child img,.path li:hover img{filter:none}
+.work{position:relative;z-index:1;padding-top:44px;background:#08090a;box-shadow:0 -20px 50px 24px #08090a}.work h2{font-size:clamp(23px,2.7vw,34px);line-height:1.35;letter-spacing:-.035em;font-weight:560;text-align:center;text-wrap:balance}
+/* 콜라주: 청구(왼쪽 뒤), 영업·설치(오른쪽 뒤), CS(앞), 상담 흐름도(작은 조각) */
+.kit{position:relative;aspect-ratio:1156/652;margin-top:40px;view-timeline:--kit}.kit a{position:absolute;transition:transform .3s var(--ease)}.kit a:hover{transform:translateY(-6px)}.kit img{display:block;width:100%;border-radius:10px;border:1px solid #ffffff24;box-shadow:0 24px 60px #000000b3}.kit span{position:absolute;left:12px;bottom:12px;padding:5px 11px;border-radius:14px;background:#08090ae0;color:#fff;font-size:13px;font-weight:560;line-height:1.4}
+.kit a:nth-child(1){left:0;top:5%;width:56%}.kit a:nth-child(2){right:0;top:0;width:56%}.kit a:nth-child(2) span{left:auto;right:12px}.kit a:nth-child(3){left:17%;top:25%;width:64%}.kit a:nth-child(4){right:2%;bottom:0;width:25%}
+.cap{position:relative;z-index:1;font-size:14px;color:var(--mut);margin-top:14px;text-align:center}
+.best{padding-top:104px}.best{padding-bottom:104px}.best>h2{font-size:20px}.be:nth-last-child(1){border:0}
+/* 나머지 프로젝트 화면이 뒤에 비치는 안내 카드 */
+.all{position:relative;display:grid;place-items:center;min-height:420px;margin-top:56px;padding:48px 24px;border:1px solid #ffffff24;border-radius:12px;overflow:hidden;text-align:center}.all>div{position:absolute;inset:-20px;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:max-content;gap:14px;transition:transform .7s var(--ease)}.all:hover>div{transform:scale(1.03)}.all .cv>b{display:none}.all .cv .bg{filter:grayscale(1) brightness(.75) blur(1.5px)}.all .cv .bg.ui{filter:brightness(.75)}.all::after{content:"";position:absolute;inset:0;background:radial-gradient(closest-side,#08090af2 35%,#08090a73)}.all p{position:relative;z-index:1}.all strong{display:block;margin-bottom:26px;font-size:clamp(28px,3.6vw,44px);font-weight:560;letter-spacing:-.035em;line-height:1.3;text-wrap:balance}.all .pill{min-height:52px;padding:0 28px;border-radius:26px;font-size:17px}.all:hover .pill{background:#fff}.list{padding-top:80px}.list>p{color:var(--mut);font-size:17px;margin-top:16px}.list>h2{border-top:1px solid var(--line);padding-top:72px}#std{margin-top:40px}.be{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:56px;align-items:center;padding-block:36px;border-bottom:1px solid var(--line)}.be img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:0 0;border-radius:10px;border:1px solid var(--line);transition:transform .3s var(--ease)}.be:hover img{transform:translateY(-2px)}.be h3{font-size:26px;line-height:1.36;letter-spacing:-.03em;text-wrap:balance}.be p{color:var(--mut);font-size:16px;margin-top:12px}.be dl{margin:30px 0 26px}.be dt{color:var(--mut);font-size:17px}.be dd{margin:2px 0 0;font-size:40px;font-weight:540;letter-spacing:-.035em;line-height:1.2}.be small{display:block;font-weight:400;letter-spacing:-.01em;line-height:1.5;color:var(--mut);font-size:15px;margin-top:8px}
+.tabs{display:flex;flex-wrap:wrap;gap:0 20px;margin:40px 0 28px}.tabs button{min-height:44px;font-size:16px;color:var(--mut);transition:color .1s}.tabs button:hover,.tabs button[aria-pressed=true]{color:var(--ink)}.tabs button[aria-pressed=true]{font-weight:560}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:64px;padding-bottom:88px}.cd{position:relative;display:flex;flex-direction:column}.cd::before{content:"";position:absolute;left:-32px;top:0;bottom:0;width:1px;background:var(--line)}.cd:nth-child(3n+1)::before{display:none}
+.cv{position:relative;aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#101112;display:grid;place-items:center}.cv>b{position:relative;font-size:32px;font-weight:620;letter-spacing:-.035em;color:#fff}.cv .bg{position:absolute;inset:0;overflow:hidden;filter:grayscale(1) brightness(.4) blur(2.5px);transform-origin:30% 30%;transition:transform .7s var(--ease),filter .4s}.cv .bg img{width:135%;max-width:none;height:100%;object-fit:cover;object-position:0 0}.cv .bg.ui{filter:brightness(.4)}.cv .bg.photo{filter:brightness(.45)}.cv .bg.photo img{width:100%;object-position:50% 35%}.cv::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px #ffffff14}
+.cd:hover .bg{transform:scale(1.06);filter:grayscale(1) brightness(.5) blur(0)}.cd:hover .bg.ui{filter:brightness(.55)}.cd:hover .bg.photo{filter:brightness(.55)}.cv>b{transition:transform .4s var(--ease)}.cd:hover .cv>b{transform:scale(1.04)}
+.cd h3{font-size:20px;line-height:1.4;margin-top:22px}.more{color:var(--mut);font-size:15px;transition:color .15s}.cd .more{margin-top:auto;padding-top:18px}.more i{font-style:normal;display:inline-block;margin-left:5px;transition:transform .2s var(--ease)}a:hover>.more,.more:hover{color:var(--ink)}a:hover>.more i,.more:hover i{transform:translateX(3px)}
+
+/* 숫자 띠 */
+/* 회사별 숫자: 고른 회사 아래 선이 다 차면 다음 회사로 넘어간다. 마우스를 올리면 잠시 멈춘다 */
+.nt{display:flex;gap:0 24px;margin-bottom:36px}.nt button{position:relative;min-height:44px;font-size:16px;color:var(--mut);transition:color .1s}.nt button:hover,.nt [aria-pressed=true]{color:var(--ink)}.nt [aria-pressed=true]{font-weight:560}.nt [aria-pressed=true]::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:var(--ink);transform-origin:0 50%;animation:fill 6s linear}#nums:is(.stop,:hover)>.nt ::after{animation-play-state:paused}#nums.held>.nt ::after{animation:none}#hold{margin-left:auto;font-size:14px}@keyframes fill{from{transform:scaleX(0)}}
+.nset{display:grid}.nset>*{grid-area:1/1;visibility:hidden}.nset>.on{visibility:visible}.nset>.on>*{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--n,0)*70ms)}
+.nums{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;padding-block:4px 104px}.nums>*{padding-left:32px;border-left:1px solid var(--line)}.nums>:first-child{padding-left:0;border:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start}.nums h2{font-size:20px}.nums b,.key dd{display:block;font-size:40px;font-weight:540;letter-spacing:-.035em;line-height:1.15}.nums small{display:block;color:var(--mut);font-size:18px;margin-bottom:4px}.nums span:not(.more){display:block;color:var(--mut);font-size:15px;margin-top:10px}
+
+/* 소개 문장과 목록 */
+.say{padding-bottom:56px}.say .pill{margin-top:32px}.say .xl{max-width:20em}.me{width:150px;height:180px;border-radius:4px;object-fit:cover;object-position:50% 60%;filter:grayscale(1) contrast(1.05)}
+.rows{padding-bottom:120px}.ro{position:relative;display:grid;grid-template-columns:5fr 4.6fr 1.7fr auto;gap:24px;align-items:center;min-height:60px;padding-block:12px;border-bottom:1px solid var(--line);font-size:15px;color:var(--mut)}.ro h3{font-size:16px;color:var(--ink);letter-spacing:-.015em}.ro>*{position:relative}.ro::before{content:"";position:absolute;inset:-1px -22px;border-radius:12px;background:var(--up);opacity:0;transition:opacity .15s}.ro:hover::before{opacity:1}.ro:last-child{border:0}
+
+/* 상세 글 */
+.post{padding:72px 0 120px}.crumb{text-align:center;font-size:15px;color:var(--mut)}.crumb a{display:inline-block;padding:10px 0}.crumb a:hover{color:var(--ink)}.post h1{text-align:center;max-width:17em;margin:8px auto 0;padding-inline:24px;text-wrap:balance}
+.body figure{margin:32px 0}.body figure img{width:100%;border:1px solid var(--line);border-radius:10px}.body figcaption{font-size:14px;color:var(--mut);margin-top:12px}
+.stage{max-width:1024px;margin:56px auto 0;padding-inline:24px}.stage img{border:1px solid var(--line);border-radius:10px}.stage img{max-height:640px;margin:auto}.stage .cv{border-radius:10px;aspect-ratio:auto;height:440px}.stage .cv>b{font-size:clamp(40px,6vw,72px)}.stage figcaption{font-size:14px;color:var(--mut);margin-top:14px;text-align:center}
+.col{max-width:672px;margin:auto;padding-inline:24px}.lead{font-size:24px;line-height:1.45;font-weight:590;letter-spacing:-.02em;margin-top:56px}.facts{display:grid;grid-template-columns:auto auto 1fr;gap:20px 56px;border-block:1px solid var(--line);padding-block:30px;margin-top:44px;font-size:16px}.facts dt{font-weight:590}.facts dd{color:var(--mut);margin-top:2px}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:28px;margin-top:44px}.key dd{font-size:26px;line-height:1.3}.key dt{color:var(--mut);font-size:15px;margin-top:6px}.key div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.body{font-size:17px;line-height:1.75;color:var(--txt)}.body h2{font-size:24px;color:var(--ink);margin:56px 0 14px}.body p+p{margin-top:16px}.body ul{padding-left:1.15em}.body li+li{margin-top:10px}.body li::marker{color:var(--mut)}.body p a{color:var(--ink);text-decoration:underline;text-decoration-color:#ffffff50;text-underline-offset:5px}.body p a:hover{text-decoration-color:currentColor}.note{font-size:15px;color:var(--mut)}
+.own{color:var(--mut);font-size:15px;margin-top:8px}
+.ba{width:100%;border-collapse:collapse;margin-top:36px;font-size:16px;line-height:1.5;table-layout:fixed}.ba th,.ba td{text-align:left;vertical-align:top;padding:14px 20px 14px 0;font-weight:400;color:var(--mut)}.ba thead th{font-size:14px;padding-block:0 10px}.ba tbody tr{border-top:1px solid var(--line)}.ba tbody tr:last-child{border-bottom:1px solid var(--line)}.ba tbody th{color:var(--txt)}.ba td:last-child{color:var(--ink);font-weight:590;padding-right:0}
+.part{display:grid;grid-template-columns:7em 1fr;gap:12px 20px}.part dt{color:var(--mut)}
+.nx{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-top:88px;border-top:1px solid var(--line);padding-top:28px}.nx a{font-weight:560;line-height:1.5}.nx a+a{text-align:right}.nx small{display:block;color:var(--mut);font-size:15px;font-weight:400;margin-bottom:4px}.nx a{color:var(--txt);transition:color .1s}.nx a:hover{color:var(--ink)}
+
+/* 소개 */
+.about{padding-top:80px;padding-bottom:120px}.about .top{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-bottom:44px}.about .top p{color:var(--mut);font-size:17px;margin-top:16px}.about{max-width:920px}.sum{list-style:none!important;padding:0!important;margin:0}.about .sum li{margin:0;padding:0}.sum li::before{display:none}.sum a{display:grid;grid-template-columns:11em 9em 1fr;gap:4px 20px;padding:14px 0;border-top:1px solid var(--line);font-size:16px;color:var(--mut)}.sum b{color:var(--ink);font-weight:590}.sum a:hover b,.pj a:hover b{text-decoration:underline;text-underline-offset:4px}
+.job{display:grid;grid-template-columns:11em 1fr;gap:12px 20px;padding:44px 0 52px;border-top:1px solid var(--line);scroll-margin-top:72px}.job p{font-size:16px;color:var(--txt);margin:0}.when{font-size:16px;color:var(--mut)}.when b{display:block;color:var(--ink);font-weight:590}.job h3{font-size:24px;color:var(--ink);margin:0}.job .role{color:var(--mut);margin:4px 0 16px}.job h4{font-size:15px;font-weight:590;color:var(--ink);margin:32px 0 10px}
+.duty{margin:0}.duty div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:5px 0;font-size:16px}.duty dt{color:var(--mut)}.duty dd{color:var(--txt)}.pj>*{display:block;padding:16px 0;border-top:1px solid var(--line)}.pj b{display:block;font-size:17px;font-weight:590;color:var(--ink);letter-spacing:-.015em}.pj small,.pj span{display:block;font-size:15px;line-height:1.55;color:var(--mut)}.pj span{color:var(--txt);margin-top:4px}
+
+.foot{border-top:1px solid var(--line);padding:120px 24px;text-align:center}.foot .me{margin:0 auto 32px}.foot p{font-size:13px;color:var(--mut);margin-top:72px}.foot h2{font-size:clamp(32px,5vw,60px);line-height:1.2;letter-spacing:-.035em;font-weight:560;max-width:13em;margin:auto;text-wrap:balance}.foot div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px}
+
+@media(max-width:960px){.hero{max-height:520px;gap:28px}.hi h1{font-size:34px}.path li{font-size:12px}.path b{font-size:14px}.all{min-height:360px}.be{gap:32px;grid-template-columns:1.2fr 1fr}.be h3{font-size:22px}.be dd{font-size:32px}.grid{grid-template-columns:1fr 1fr;gap:56px 48px}.cd::before{left:-24px}.cd:nth-child(3n+1)::before{display:block}.cd:nth-child(2n+1)::before{display:none}.nums{grid-template-columns:repeat(3,1fr);gap:32px 0;align-content:start}.nums>:first-child{grid-column:1/-1;gap:8px}.nums>:nth-child(2){padding-left:0;border:0}.nums b{font-size:34px}.ro{grid-template-columns:1fr auto}.ro>p{display:none}.ro>span:not(.more){display:none}}
+@media(max-width:620px){.w,.col,.stage{padding-inline:18px}.head .w{gap:18px;height:64px}.hero{position:static;grid-template-columns:1fr;height:auto;max-height:none;padding-top:44px;gap:20px}.path{height:350px;gap:6px}.path li{font-size:12px}.path b{font-size:13px;white-space:nowrap}.path i{margin-left:2px}.path img{margin-top:8px}.kit{aspect-ratio:354/368;margin-top:24px}.kit img{border-radius:7px}.kit span{left:7px;bottom:7px;font-size:11px;padding:3px 8px}.kit a:nth-child(2){width:84%}.work{padding-top:36px}.kit a{--x:0!important}.kit a:nth-child(1){top:13%;width:84%;z-index:1}.kit a:nth-child(3),.kit a:nth-child(4){z-index:2}.kit a:nth-child(1) span,.kit a:nth-child(2) span{top:7px;bottom:auto}.kit a:nth-child(3){left:0;top:27%;width:100%}.kit a:nth-child(4){right:3%;width:44%}.best{padding-top:64px}.be{grid-template-columns:minmax(0,1fr);gap:22px;padding-block:24px 36px}.be h3{font-size:22px}.be dl{margin:20px 0 18px}.be dd{font-size:34px}.best{padding-bottom:80px}.all{margin-top:24px;padding:32px 18px}.all>div{grid-template-columns:repeat(2,1fr);gap:8px}.list{padding-top:48px}.tabs{margin:28px 0 24px}.grid{grid-template-columns:minmax(0,1fr);gap:44px;padding-bottom:72px}.cd::before{display:none!important}.cd h3{margin-top:18px}.cd .more{padding-top:10px}.nums{padding-bottom:80px}.nums>*{padding-left:14px}.nums b{font-size:25px}.nums span:not(.more){font-size:14px}.say{padding-bottom:36px}.me{width:112px;height:134px;order:-1}.ro{gap:14px}.ro::before{inset:-1px -10px}.rows{padding-bottom:88px}.post{padding:36px 0 88px}.post h1{padding-inline:18px}.stage{margin-top:36px}.stage .cv{height:220px}.lead{font-size:21px;margin-top:40px}.facts{grid-template-columns:1fr;gap:16px}.ba{font-size:15px}.ba th,.ba td{padding-right:12px}.part{grid-template-columns:1fr;gap:4px}.part dd+dt{margin-top:14px}.nums small{font-size:15px}.about{padding-top:48px}.about .top{grid-template-columns:1fr}.job{grid-template-columns:1fr;padding:36px 0 40px}.when b{display:inline;margin-right:10px}.sum a{grid-template-columns:auto 1fr;gap:0 12px}.sum span:last-child{grid-column:1/-1}.duty div{grid-template-columns:5.6em 1fr}.foot{padding-block:88px}}
+/* 아래에서 나타나는 효과는 한 번만 실행하고 그대로 둔다 */
+@keyframes rise{from{opacity:0;translate:0 36px}}@keyframes tilt{from{opacity:0;transform:perspective(1400px) rotateX(16deg) scale(.92)}}@keyframes read{from{background-size:0% 100%}}
+.wait{opacity:0}.go{animation:rise .5s var(--ease) backwards;animation-delay:calc(var(--n,0)*70ms)}img.go{transform-origin:50% 100%;animation:tilt .7s var(--ease) backwards}
+.say h2 span{--c:var(--ink);color:transparent;background:linear-gradient(var(--c),var(--c)) 0 0/100% 100% no-repeat #2b2d31;-webkit-background-clip:text;background-clip:text}.say h2 .dim{--c:var(--mut)}.say span.wait{opacity:1;background-size:0% 100%}.say span.go{animation:read .8s linear backwards}.say .dim.go{animation-delay:.8s}
+/* 첫 화면: 내리는 만큼 사진이 물러나고 어드민이 올라온다 */
+/* 콜라주는 화면에 들어오면서 겹친 상태에서 양옆으로 펼쳐진다 */
+@supports(animation-timeline:scroll()){@media screen and (prefers-reduced-motion:no-preference){@keyframes fan{from{translate:var(--x) 0;scale:.92}}.kit a{animation:fan linear both;animation-timeline:--kit;animation-range:entry 15% cover 40%}}}
+@supports(animation-timeline:scroll()){@media screen and (min-width:621px) and (prefers-reduced-motion:no-preference){
+@keyframes back{to{scale:.86;opacity:0}}@keyframes dim{to{opacity:0}}
+.path{animation:back linear both;animation-timeline:scroll(root);animation-range:0 520px}.hi h1,.hi p{transition:none}.hi{animation:dim linear both;animation-timeline:scroll(root);animation-range:0 520px}
+}}
+@media(max-width:350px){.path i{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head><body>
+<header class="head"><nav class="w" aria-label="주요 메뉴"><a class="logo" href="#home">민병찬</a><a href="#projects" data-n="list">프로젝트</a><a href="#career" data-n="about">커리어</a><a class="pill" href="mailto:qudckdl@gmail.com" title="메일 보내기">함께하기</a></nav></header>
+<main>
+<div class="w" id="home-view">
+<section class="intro" id="intro"><div class="hero"><div class="hi"><h1 class="in-up">고객 문의에서<br>문제를 찾고,<br>해결할 시스템까지<br>직접 만듭니다</h1><p class="in-up" style="--i:2"><b>민병찬</b>㈜에너닷 PO그룹 프로</p></div><ol class="path in-up" style="--i:1" aria-label="지나온 일">
+<li><p>사진을 누르면 상세 경력을 볼 수 있습니다</p><a href="#career/scrap"><span>2017~2022</span><b>폐차 영업<i aria-hidden="true">→</i></b><span>양주폐차산업</span><img src="img/career-1.jpg" alt="폐차장에 층층이 쌓인 차들"></a></li>
+<li><a href="#career/athome"><span>2022~2023</span><b>생활가전<i aria-hidden="true">→</i></b><span>앳홈 미닉스</span><img src="img/career-2.jpg" alt="나란히 놓인 의류 건조기"></a></li>
+<li><a href="#career/relieve"><span>2023~2026</span><b>육아가전<i aria-hidden="true">→</i></b><span>릴리브</span><img src="img/career-3.jpg" alt="분유가 담긴 젖병"></a></li>
+<li><a href="#career/enerdot"><span>2026~지금</span><b>재생에너지<i aria-hidden="true">→</i></b><span>에너닷</span><img src="img/career-4.jpg" alt="줄지어 선 태양광 패널"></a></li>
+</ol></div>
+<div class="work"><h2>상담하면서 필요했던 도구를 직접 만들었습니다</h2><div class="kit">
+<a href="#billing" style="--x:34%"><img src="img/billing-1.jpg" alt="청구와 미납을 보여주는 청구 어드민 화면"><span>청구 어드민</span></a>
+<a href="#install" style="--x:-34%"><img src="img/install-1.jpg" alt="리드부터 온보딩까지 단계를 나눈 영업·설치 어드민 화면"><span>영업·설치 어드민</span></a>
+<a href="#cs" style="--x:0"><img src="img/cs-1.jpg" alt="월별 문의를 유형별로 보여주는 CS 어드민 화면"><span>CS 어드민</span></a>
+<a href="#flow" style="--x:-60%"><img src="img/flow-mini.jpg" alt="발전 장애 문의를 고객이 겪는 증상으로 나눈 상담 흐름도"><span>상담 흐름도</span></a>
+</div><p class="cap">실제로 쓰고 있는 화면입니다. 고객 정보와 금액은 가렸습니다.</p></div></section>
+<section class="best"><h2>대표 프로젝트</h2><div id="best"></div><a class="all" href="#projects" id="all"></a></section>
+<section id="nums" class="stop"><div class="nt"><button aria-pressed="true">에너닷</button><button aria-pressed="false">릴리브랩</button><button aria-pressed="false">앳홈</button><button id="hold">멈춤</button></div><div class="nset">
+<div class="nums on"><div><h2>에너닷에서 바꾼 숫자</h2><a class="more" href="#career/enerdot">에너닷 경력 보기<i>→</i></a></div><div style="--n:1"><small>4곳 →</small><b>1곳</b><span>설치 정보를 찾는 곳</span></div><div style="--n:2"><small>최대 1시간 →</small><b>바로 발송</b><span>알림톡 발송 대기</span></div><div style="--n:3"><small>약 6% →</small><b>12%</b><span>상담원 연결률 (전 25건, 후 700건)</span></div></div>
+<div class="nums"><div><h2>릴리브랩에서 바꾼 숫자</h2><a class="more" href="#career/relieve">릴리브랩 경력 보기<i>→</i></a></div><div style="--n:1"><small>5,871명 →</small><b>16,567명</b><span>카카오톡 채널 친구</span></div><div style="--n:2"><small>3시간 →</small><b>1시간 이내</b><span>문의부터 종결까지</span></div><div style="--n:3"><small>4.32 →</small><b>4.86</b><span>제품 리뷰 평점</span></div></div>
+<div class="nums"><div><h2>앳홈에서 맡은 일</h2><a class="more" href="#career/athome">앳홈 경력 보기<i>→</i></a></div><div style="--n:1"><small>문의 채널</small><b>8곳</b><span>스마트스토어, 카카오톡, 쿠팡 등</span></div><div style="--n:2"><small>답변 스크립트</small><b>제품 3종</b><span>건조기, 식기세척기, 빔프로젝터</span></div><div style="--n:3"><small>안내 알림톡</small><b>매일 발송</b><span>문구 작성과 발송</span></div></div>
+</div></section>
+<section class="say" id="say"><h2 class="xl"><span>고객 접점에서 9년 넘게 일했습니다.</span> <span class="dim">반복되는 문의는 응대로 끝내지 않고 기준과 시스템으로 막습니다.</span></h2><a class="pill ghost" href="#career">커리어 보기</a></section>
+</div>
+<section class="w list" id="list-view" hidden><h1 class="xl">프로젝트</h1><p id="count"></p><div class="tabs" id="tabs" role="group" aria-label="분야별로 보기"></div>
+<div class="grid" id="grid"></div><div class="rows" id="rows"></div><h2 class="xl">운영 기준</h2><p>사람마다, 서비스마다 다르던 일을 하나의 기준으로 정리했습니다.</p><div class="grid" id="std"></div></section>
+<article class="post" id="post" hidden></article>
+<section class="col body about" id="about-view" hidden><div class="top"><div><h1 class="xl" style="color:var(--ink)">상담 전화로 시작해<br>시스템을 만들기까지</h1><p>민병찬 · 고객 접점 9년, 그중 CX 운영 4년</p></div><img class="me" src="img/me.jpg" alt="민병찬 프로필 사진"></div>
+<p>폐차 영업을 거쳐 생활가전과 육아가전 브랜드에서 고객을 만났고, 지금은 태양광 발전소 모니터링 플랫폼을 운영합니다. 업종은 달라졌지만 하는 일은 같습니다. 고객이 왜 다시 연락했는지 묻고, 다음에는 연락하지 않아도 되게 만듭니다.</p>
+<p>개발자는 아니지만 AI 도구를 활용해 필요한 시스템을 직접 만듭니다. 무엇을 자동화할지, 어떤 기준으로 나눌지를 먼저 정하고 실제 데이터로 끝까지 맞춰봅니다.</p>
+<h2>한눈에 보기</h2><ol class="sum"><li><a href="#career/enerdot"><span>2026.02 ~ 현재</span><b>㈜에너닷</b><span>CS·플랫폼 운영, 사내 시스템 제작</span></a></li><li><a href="#career/relieve"><span>2023.08 ~ 2026.02</span><b>㈜릴리브랩</b><span>육아가전 CX 운영</span></a></li><li><a href="#career/athome"><span>2022.08 ~ 2023.08</span><b>㈜앳홈</b><span>생활가전 고객 상담</span></a></li><li><a href="#career/scrap"><span>2017.09 ~ 2022.06</span><b>양주폐차산업㈜</b><span>폐차 상담과 영업</span></a></li></ol>
+<h2>회사별 경력</h2>
+<section class="job" id="career/enerdot"><div class="when"><b>2026.02 ~ 현재</b><span>재직 중</span></div><div><h3>㈜에너닷</h3><p class="role">PO그룹 프로</p><p>태양광 발전소 모니터링 플랫폼의 CS와 운영을 맡고 있습니다. 상담과 청구, 설치에 필요한 사내 시스템도 직접 만듭니다.</p>
+<h4>주요 업무</h4><dl class="duty"><div><dt>상담 운영</dt><dd>전화·채팅 문의 응대, 상담 워크플로우와 답변 양식 관리</dd></div><div><dt>장애 대응</dt><dd>통신·발전 장애 1차 진단, 개발팀·시공사와 조치 조율</dd></div><div><dt>청구·정산</dt><dd>월 이용료 검증, 청구서와 알림톡 발송, 미납 관리</dd></div><div><dt>설치·온보딩</dt><dd>신청부터 온보딩까지 진행 상황 관리</dd></div><div><dt>기준·문서</dt><dd>CS 대응 기준과 가격 기준 정리, 약관 통합 초안, 서비스 소개서 작성</dd></div></dl>
+<h4>주요 프로젝트</h4><div class="pj" data-co="㈜에너닷"></div><h4>운영 기준</h4><div class="pj" data-co="㈜에너닷" data-std></div></div></section>
+<section class="job" id="career/relieve"><div class="when"><b>2023.08 ~ 2026.02</b><span>2년 7개월</span></div><div><h3>㈜릴리브랩</h3><p class="role">CX 운영 매니저</p><p>육아가전 브랜드 릴리브의 고객 상담과 VOC 개선, A/S 운영을 맡았습니다.</p>
+<h4>주요 업무</h4><dl class="duty"><div><dt>상담 운영</dt><dd>자사몰·네이버·카카오톡·입점몰 문의 응대, 강성 고객 응대</dd></div><div><dt>VOC 개선</dt><dd>문의 유형 분류와 우선순위 정리, 제품 불량 원인 확인</dd></div><div><dt>A/S 운영</dt><dd>A/S 정책 기획과 접수 관리, 대여품 운영</dd></div><div><dt>리뷰 관리</dt><dd>평점 관리, 낮은 평점 리뷰 응대</dd></div><div><dt>안내 문구</dt><dd>상담 스크립트, 알림톡, 챗봇, 자사몰 공지 작성</dd></div></dl>
+<h4>주요 프로젝트</h4><div class="pj" data-co="㈜릴리브랩"></div></div></section>
+<section class="job" id="career/athome"><div class="when"><b>2022.08 ~ 2023.08</b><span>1년 1개월</span></div><div><h3>㈜앳홈</h3><p class="role">CX 매니저</p><p>미닉스를 비롯한 생활가전 브랜드의 고객 상담을 맡았습니다.</p>
+<h4>주요 업무</h4><dl class="duty"><div><dt>전화 상담</dt><dd>인바운드·아웃바운드 상담, 강성 민원 응대</dd></div><div><dt>온라인 문의</dt><dd>스마트스토어·카카오톡·쿠팡·11번가 등 입점몰 문의와 리뷰 답변</dd></div><div><dt>안내 발송</dt><dd>알림톡 문구 작성과 매일 발송, 스마트스토어 공지 관리</dd></div><div><dt>브랜드 협업</dt><dd>브랜드별 제품 문제 공유, 사용설명서 수정과 이벤트 회의 참여</dd></div></dl>
+<h4>주요 프로젝트</h4><div class="pj"><div><b>미닉스 고객이 먼저 찾아볼 수 있는 안내 만들기</b><small>2022.11 ~ 12</small><span>건조기·식기세척기·빔프로젝터의 예상 문의 답변을 스크립트로 정리했습니다. 스마트스토어 공지와 챗봇 메시지, 배송·교환 알림톡 문구도 함께 작성했습니다.</span></div></div></div></section>
+<section class="job" id="career/scrap"><div class="when"><b>2017.09 ~ 2022.06</b><span>4년 10개월</span></div><div><h3>양주폐차산업㈜</h3><p class="role">인바운드 영업 과장</p><p>폐차를 문의한 고객과 상담하고 절차와 서류를 안내했습니다.</p>
+<h4>주요 업무</h4><dl class="duty"><div><dt>폐차 상담</dt><dd>월 150건 이상 상담</dd></div><div><dt>복잡한 차량</dt><dd>상속·압류·법인 차량과 조기폐차의 절차와 서류 안내</dd></div><div><dt>고객 관리</dt><dd>상담 이력 관리, 말소 완료 알림 서비스 운영</dd></div></dl>
+<h4>주요 프로젝트</h4><div class="pj"><div><b>고객 관리 시트를 직접 만들어 상담 이력 정리</b><span>고객 이력과 상담 진행 상황을 볼 수 있는 관리 시트를 설계했습니다.</span></div></div></div></section>
+<h2>일할 때 쓰는 도구</h2><ul><li>직접 만들 때: Claude Code, Google Apps Script</li><li>고객과 연결할 때: 채널톡, 카카오 알림톡, Tally</li><li>데이터를 볼 때: Google Sheets, Excel</li><li>함께 일할 때: 잔디, Slack, Notion</li></ul>
+<h2>학력</h2><p>대진대학교 국어국문학과 졸업</p></section>
+</main>
+<footer class="foot"><img class="me" id="foot-me" src="img/me.jpg" alt="민병찬 프로필 사진"><h2>반복되는 문제가 있다면 이야기 나누고 싶습니다</h2><div><a class="pill" href="mailto:qudckdl@gmail.com">qudckdl@gmail.com</a><a class="pill ghost" href="#home" id="up">맨 위로</a></div><p>커리어 사진은 이해를 돕는 자료 사진입니다. Unsplash: Nik, Emmanuel Ikwuegbu, mini MIMI, American Public Power Association</p></footer>
+<!-- projects.js를 고치면 v 값도 바꾼다. 안 바꾸면 방문자에게 예전 내용이 보일 수 있다 -->
+<script src="projects.js?v=b37a3fa3"></script>
+<script>{
+// STD는 운영 기준, PR은 프로젝트. projects.js의 cat으로 나눈다
+const P=PROJECTS,STD=P.filter(p=>p.cat==='운영 기준'),PR=P.filter(p=>!STD.includes(p)),$=i=>document.getElementById(i),smooth=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';
+// 대표 프로젝트: [글 id, 이미지, 전, 후, 숫자 설명]. 첫 화면에만 크게 나온다
+const TOP=[['billing','img/billing-2.jpg','12~15시간 →','2시간 이내','매달 하는 청구 작업'],['cs','img/cs-2.jpg','공유 시트에 자유롭게 작성 →','상담 915건','유형, 상태, 담당 부서별로 정리'],['flow','img/flow-top.jpg','68% →','약 51%','상담 전 이탈률 (전 25건, 후 700건 기준)']];
+$('count').textContent=`직접 만든 시스템부터 고객 가이드, 제품 개선까지 ${PR.length}개입니다.`;
+$('best').innerHTML=TOP.map(([id,src,a,b,c])=>{const p=P.find(p=>p.id===id);return `<a class="be" href="#${id}"><img src="${src}" alt=""><div><h3>${p.t}</h3><p>${p.s}</p><dl><dt>${a}</dt><dd>${b}<small>${c}</small></dd></dl><span class="more">${p.own} · 글 보기<i>→</i></span></div></a>`}).join('');
+const cats=['전체',...new Set(PR.map(p=>p.cat))];let cat='전체',view='';const pos={home:0,list:0};
+const doc=p=>new DOMParser().parseFromString(p.body,'text/html');
+// 표지: 지정한 사진이 있으면 그 사진, 없으면 본문의 첫 이미지를 어둡게 깐다. 직접 만든 에너닷 화면은 색을 살려 보여준다
+const cover=p=>{const [text,photo]=p.cover,d=doc(p),src=photo||d.querySelector('figure img')?.getAttribute('src');
+return `<div class="cv"><div class="bg${photo?' photo':p.co==='㈜에너닷'?' ui':''}" aria-hidden="true"><img src="${src}" alt=""></div><b>${text}</b></div>`};
+const rest=PR.filter(p=>!TOP.some(t=>t[0]===p.id));
+$('all').innerHTML=`<div aria-hidden="true">${[...rest,...STD].slice(0,9).map(cover).join('')}</div><p><strong>프로젝트가 ${rest.length}개 더 있습니다</strong><span class="pill">프로젝트 ${PR.length}개 모두 보기</span></p>`;
+// 화면 아래에 있는 것만 숨겨 두었다가 들어올 때 한 번 보여준다
+const io=new IntersectionObserver(es=>es.forEach(({isIntersecting,target:t})=>{if(isIntersecting){t.classList.replace('wait','go');io.unobserve(t)}}),{rootMargin:'0px 0px -7% 0px'});
+const reveal=()=>{if(smooth==='auto')return;for(const e of document.querySelectorAll('.be,.all,.cd,.say h2 span,.ro,.lead,.facts,.ba tr,.key>div,.body>:not(ul,figure),.body li,.stage img,.body figure img,.nx>a,.job,.foot h2')){if(e.dataset.r||!e.getClientRects().length)continue;e.dataset.r=1;if(e.getBoundingClientRect().top>innerHeight*.93){e.classList.add('wait');io.observe(e)}}};
+const list=()=>{$('tabs').innerHTML=cats.map(c=>`<button aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+const items=PR.filter(p=>cat==='전체'||p.cat===cat),cards=items.filter(p=>p.cover),rows=items.filter(p=>!p.cover);
+const card=(p,i)=>`<a class="cd" style="--n:${i%3}" href="#${p.id}">${cover(p)}<h3>${p.t}</h3><p class="own">${p.own}</p><span class="more">글 보기<i>→</i></span></a>`;
+$('grid').innerHTML=cards.map(card).join('');$('std').innerHTML=STD.map(card).join('');
+$('rows').innerHTML=rows.map((p,i)=>`<a class="ro" href="#${p.id}"><h3>${p.t}</h3><p>${p.s}</p><span>${p.own}</span><span class="more">글 보기<i>→</i></span></a>`).join('');
+$('grid').hidden=!cards.length;$('rows').hidden=!rows.length};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;list();reveal();$('tabs').querySelector('[aria-pressed=true]').focus({preventScroll:true})});
+const show=()=>{const h=location.hash.slice(1),i=P.findIndex(p=>p.id===h),v=i>=0?'post':h.split('/')[0]==='career'?'about':h==='projects'?'list':'home';
+$('home-view').hidden=v!=='home';$('list-view').hidden=v!=='list';$('about-view').hidden=v!=='about';$('foot-me').hidden=v==='about';$('post').hidden=v!=='post';
+for(const a of document.querySelectorAll('[data-n]'))a.dataset.n===(v==='post'?'list':v)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
+if(v==='post'){const p=P[i],a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length],d=doc(p),f=d.querySelector('figure');
+// 본문의 첫 화면은 제목 바로 아래로 올린다
+f?.remove();const stage=f?f.innerHTML:p.cover?cover(p):'';
+$('post').innerHTML=`<p class="crumb in-up"><a href="#projects">${STD.includes(p)?'운영 기준</a>':'프로젝트</a> / '+p.cat}</p><h1 class="xl in-up" style="--i:1">${p.t}</h1>${stage?`<figure class="stage in-up" style="--i:3">${stage}</figure>`:''}<div class="col"><p class="lead">${p.s}</p><dl class="facts"><div><dt>회사</dt><dd>${p.co}</dd></div><div><dt>기간</dt><dd>${p.d}</dd></div><div><dt>기여</dt><dd>${p.own}</dd></div></dl><table class="ba"><thead><tr><th scope="col">무엇이</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody>${p.ba.map(([x,y,z])=>`<tr><th scope="row">${x}</th><td>${y}</td><td>${z}</td></tr>`).join('')}</tbody></table>${p.k.length?`<dl class="key">${p.k.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl>`:''}<div class="body">${d.body.innerHTML}<h2>제가 맡은 부분</h2><dl class="part"><dt>직접 한 일</dt><dd>${p.me}</dd><dt>함께한 사람</dt><dd>${p.wi}</dd></dl></div><nav class="nx" aria-label="다른 글"><a href="#${a.id}"><small>이전 글</small>${a.t}</a><a href="#${b.id}"><small>다음 글</small>${b.t}</a></nav></div>`}
+const y=view&&view!==v&&pos[v]||0;view=v;scrollTo(0,y);reveal();if(h.startsWith('career/'))$(h)?.scrollIntoView({behavior:'auto'})};
+// 글을 읽고 뒤로 오면 보던 자리로, 상단 메뉴를 누르면 그 페이지 맨 위로 간다
+addEventListener('scroll',()=>{if(view in pos&&(location.hash||'#home')===(view==='list'?'#projects':'#home'))pos[view]=scrollY},{passive:true});
+document.querySelector('.head').addEventListener('click',e=>{const h=e.target.closest('a')?.hash;if(!h)return;pos.home=pos.list=0;if(h===(location.hash||'#home'))scrollTo({top:0,behavior:smooth})});
+// 회사별 숫자 넘기기. 화면에 보일 때만 움직이고, 직접 고르거나 멈춤을 누르면 자동 넘김을 끈다
+const N=$('nums'),nb=[...N.querySelectorAll('.nt button:not(#hold)')],ns=[...N.querySelectorAll('.nums')],
+pick=i=>nb.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);ns[k].classList.toggle('on',k===i)}),
+hold=v=>{N.classList.toggle('held',v);$('hold').textContent=v?'자동 넘김':'멈춤'};
+$('hold').hidden=smooth==='auto';
+N.addEventListener('animationend',e=>{if(e.animationName==='fill')pick((nb.indexOf(e.target)+1)%nb.length)});
+N.addEventListener('click',e=>{const i=nb.indexOf(e.target);if(i>=0){pick(i);hold(true)}else if(e.target.id==='hold')hold(!N.classList.contains('held'))});
+new IntersectionObserver(([e])=>N.classList.toggle('stop',!e.isIntersecting),{threshold:.6}).observe(N);
+$('up').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:smooth})});
+// 회사별 대표 프로젝트는 프로젝트 글에서 그대로 가져온다
+for(const e of document.querySelectorAll('[data-co]'))e.innerHTML=('std' in e.dataset?STD:PR).filter(p=>p.co===e.dataset.co).map(({id,t,d,own,ba:[[x,y,z]]})=>`<a href="#${id}"><b>${t}</b><small>${d} · ${own}</small><span>${x}: ${y.replace('<br>',' ')} → ${z}</span></a>`).join('');
+list();show();addEventListener('hashchange',show);
+}</script></body></html>
