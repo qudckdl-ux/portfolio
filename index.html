@@ -14,7 +14,7 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{font-weight:590;letter-spacing:-.02
 .in-up{animation:up .5s var(--ease) backwards;animation-delay:calc(var(--i,0)*40ms)}
 
 /* 상단 메뉴 */
-.head{position:sticky;top:0;z-index:5;background:#08090ad9;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.head .w{display:flex;align-items:center;gap:26px;height:72px}.head a{font-size:15px;color:var(--mut);padding:10px 0;transition:color .1s}.head a:hover,.head a[aria-current]{color:var(--ink)}.head a[aria-current]{font-weight:560}.head .logo{font-size:18px;font-weight:620;color:var(--ink);margin-right:auto}
+.head{position:sticky;top:0;z-index:5;background:#08090ad9;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}.head .w{display:flex;align-items:center;gap:26px;height:72px}.head a{font-size:15px;color:var(--mut);padding:10px 0;transition:color .1s}.head a:not(.pill):hover,.head a[aria-current]{color:var(--ink)}.head a[aria-current]{font-weight:560}.head .logo{font-size:18px;font-weight:620;color:var(--ink);margin-right:auto}
 .pill{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:#e6e6e6;color:#08090a;font-weight:560;font-size:15px;transition:background .15s,transform .15s}.pill:hover{background:#fff}.pill:active{transform:scale(.97)}.pill.ghost{background:#ffffff14;color:var(--ink)}.pill.ghost:hover{background:#ffffff24}.head .pill{min-height:36px;padding:0 15px;color:#08090a}
 
 /* 첫 화면과 카드 */
@@ -79,7 +79,7 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{font-weight:590;letter-spacing:-.02
 @media(max-width:350px){.path i{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="head"><nav class="w" aria-label="주요 메뉴"><a class="logo" href="#home">민병찬</a><a href="#projects" data-n="list">프로젝트</a><a href="#career" data-n="about">커리어</a><a class="pill" href="mailto:qudckdl@gmail.com" title="메일 보내기">함께하기</a></nav></header>
+<header class="head"><nav class="w" aria-label="주요 메뉴"><a class="logo" href="#home">민병찬</a><a href="#projects" data-n="list">프로젝트</a><a href="#career" data-n="about">커리어</a><a class="pill" href="#contact">함께하기</a></nav></header>
 <main>
 <div class="w" id="home-view">
 <section class="intro" id="intro"><div class="hero"><div class="hi"><h1 class="in-up">고객 문의에서<br>문제를 찾고,<br>해결할 시스템까지<br>직접 만듭니다</h1><p class="in-up" style="--i:2"><b>민병찬</b>㈜에너닷 PO그룹 프로</p></div><ol class="path in-up" style="--i:1" aria-label="지나온 일">
@@ -125,7 +125,7 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{font-weight:590;letter-spacing:-.02
 <h2>일할 때 쓰는 도구</h2><ul><li>직접 만들 때: Claude Code, Google Apps Script</li><li>고객과 연결할 때: 채널톡, 카카오 알림톡, Tally</li><li>데이터를 볼 때: Google Sheets, Excel</li><li>함께 일할 때: 잔디, Slack, Notion</li></ul>
 <h2>학력</h2><p>대진대학교 국어국문학과 졸업</p></section>
 </main>
-<footer class="foot"><img class="me" id="foot-me" src="img/me.jpg" alt="민병찬 프로필 사진"><h2>반복되는 문제가 있다면 이야기 나누고 싶습니다</h2><div><a class="pill" href="mailto:qudckdl@gmail.com">qudckdl@gmail.com</a><a class="pill ghost" href="#home" id="up">맨 위로</a></div><p>커리어 사진은 이해를 돕는 자료 사진입니다. Unsplash: Nik, Emmanuel Ikwuegbu, mini MIMI, American Public Power Association</p></footer>
+<footer class="foot" id="contact"><img class="me" id="foot-me" src="img/me.jpg" alt="민병찬 프로필 사진"><h2>반복되는 문제가 있다면 이야기 나누고 싶습니다</h2><div><a class="pill" id="mail" href="mailto:qudckdl@gmail.com" title="메일 앱으로 쓰기">qudckdl@gmail.com</a><button class="pill ghost" id="copy" aria-live="polite">주소 복사</button><a class="pill ghost" href="#home" id="up">맨 위로</a></div><p>커리어 사진은 이해를 돕는 자료 사진입니다. Unsplash: Nik, Emmanuel Ikwuegbu, mini MIMI, American Public Power Association</p></footer>
 <!-- projects.js를 고치면 v 값도 바꾼다. 안 바꾸면 방문자에게 예전 내용이 보일 수 있다 -->
 <script src="projects.js?v=b37a3fa3"></script>
 <script>{
@@ -159,10 +159,13 @@ if(v==='post'){const p=P[i],a=P[(i+P.length-1)%P.length],b=P[(i+1)%P.length],d=d
 // 본문의 첫 화면은 제목 바로 아래로 올린다
 f?.remove();const stage=f?f.innerHTML:p.cover?cover(p):'';
 $('post').innerHTML=`<p class="crumb in-up"><a href="#projects">${STD.includes(p)?'운영 기준</a>':'프로젝트</a> / '+p.cat}</p><h1 class="xl in-up" style="--i:1">${p.t}</h1>${stage?`<figure class="stage in-up" style="--i:3">${stage}</figure>`:''}<div class="col"><p class="lead">${p.s}</p><dl class="facts"><div><dt>회사</dt><dd>${p.co}</dd></div><div><dt>기간</dt><dd>${p.d}</dd></div><div><dt>기여</dt><dd>${p.own}</dd></div></dl><table class="ba"><thead><tr><th scope="col">무엇이</th><th scope="col">전</th><th scope="col">후</th></tr></thead><tbody>${p.ba.map(([x,y,z])=>`<tr><th scope="row">${x}</th><td>${y}</td><td>${z}</td></tr>`).join('')}</tbody></table>${p.k.length?`<dl class="key">${p.k.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('')}</dl>`:''}<div class="body">${d.body.innerHTML}<h2>제가 맡은 부분</h2><dl class="part"><dt>직접 한 일</dt><dd>${p.me}</dd><dt>함께한 사람</dt><dd>${p.wi}</dd></dl></div><nav class="nx" aria-label="다른 글"><a href="#${a.id}"><small>이전 글</small>${a.t}</a><a href="#${b.id}"><small>다음 글</small>${b.t}</a></nav></div>`}
-const y=view&&view!==v&&pos[v]||0;view=v;scrollTo(0,y);reveal();if(h.startsWith('career/'))$(h)?.scrollIntoView({behavior:'auto'})};
+const y=view&&view!==v&&pos[v]||0;view=v;scrollTo(0,y);reveal();if(h==='contact'||h.startsWith('career/'))$(h)?.scrollIntoView({behavior:'auto'})};
 // 글을 읽고 뒤로 오면 보던 자리로, 상단 메뉴를 누르면 그 페이지 맨 위로 간다
 addEventListener('scroll',()=>{if(view in pos&&(location.hash||'#home')===(view==='list'?'#projects':'#home'))pos[view]=scrollY},{passive:true});
-document.querySelector('.head').addEventListener('click',e=>{const h=e.target.closest('a')?.hash;if(!h)return;pos.home=pos.list=0;if(h===(location.hash||'#home'))scrollTo({top:0,behavior:smooth})});
+document.querySelector('.head').addEventListener('click',e=>{const h=e.target.closest('a')?.hash;if(!h)return;
+// 함께하기: 보던 페이지를 유지한 채 맨 아래 연락 칸으로 내려간다
+if(h==='#contact'){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();$('contact').scrollIntoView({behavior:smooth});$('mail').focus({preventScroll:true});return}
+pos.home=pos.list=0;if(h===(location.hash||'#home'))scrollTo({top:0,behavior:smooth})});
 // 회사별 숫자 넘기기. 화면에 보일 때만 움직이고, 직접 고르거나 멈춤을 누르면 자동 넘김을 끈다
 const N=$('nums'),nb=[...N.querySelectorAll('.nt button:not(#hold)')],ns=[...N.querySelectorAll('.nums')],
 pick=i=>nb.forEach((b,k)=>{b.setAttribute('aria-pressed',k===i);ns[k].classList.toggle('on',k===i)}),
@@ -171,6 +174,9 @@ $('hold').hidden=smooth==='auto';
 N.addEventListener('animationend',e=>{if(e.animationName==='fill')pick((nb.indexOf(e.target)+1)%nb.length)});
 N.addEventListener('click',e=>{const i=nb.indexOf(e.target);if(i>=0){pick(i);hold(true)}else if(e.target.id==='hold')hold(!N.classList.contains('held'))});
 new IntersectionObserver(([e])=>N.classList.toggle('stop',!e.isIntersecting),{threshold:.6}).observe(N);
+// 복사가 막힌 브라우저에서는 주소를 선택해 두어 직접 복사할 수 있게 한다
+$('copy').addEventListener('click',async()=>{const b=$('copy');try{await navigator.clipboard.writeText($('mail').textContent);b.textContent='복사했습니다'}catch{getSelection().selectAllChildren($('mail'));b.textContent='주소를 선택했습니다'}
+clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='주소 복사',2500)});
 $('up').addEventListener('click',e=>{e.preventDefault();scrollTo({top:0,behavior:smooth})});
 // 회사별 대표 프로젝트는 프로젝트 글에서 그대로 가져온다
 for(const e of document.querySelectorAll('[data-co]'))e.innerHTML=('std' in e.dataset?STD:PR).filter(p=>p.co===e.dataset.co).map(({id,t,d,own,ba:[[x,y,z]]})=>`<a href="#${id}"><b>${t}</b><small>${d} · ${own}</small><span>${x}: ${y.replace('<br>',' ')} → ${z}</span></a>`).join('');
