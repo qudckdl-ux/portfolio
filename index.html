@@ -4,7 +4,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://qudckdl-ux.github.io/portfolio/"><meta property="og:title" content="민병찬 포트폴리오"><meta property="og:description" content="CX·플랫폼 운영 | 프로젝트 10개와 커리어">
 <meta property="og:image" content="https://qudckdl-ux.github.io/portfolio/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="고객 문의에서 문제를 찾고, 해결할 시스템까지 직접 만듭니다"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#08090a">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:dark;--bg:#08090a;--ink:#f7f8f8;--txt:#d0d6e0;--mut:#8f949d;--line:#ffffff17;--up:#141516;--ease:cubic-bezier(.25,.46,.45,.94)}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -80,6 +80,8 @@ h1,h2,h3,p,ul,dl,dd,figure{margin:0}h1,h2,h3{font-weight:590;letter-spacing:-.02
 }}
 @media(max-width:350px){.path i{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+/* 인쇄할 때는 아직 나타나지 않은 내용도 모두 보여준다 */
+@media print{*,*::before{animation:none!important}.wait{opacity:1!important}.say h2 span{background:none!important;color:var(--c)}}
 </style></head><body>
 <header class="head"><nav class="w" aria-label="주요 메뉴"><a class="logo" href="#home">민병찬</a><a href="#projects" data-n="list">프로젝트</a><a href="#career" data-n="about">커리어</a><a class="pill" href="#contact">함께하기</a></nav></header>
 <main>
@@ -136,12 +138,12 @@ const P=PROJECTS,STD=P.filter(p=>p.cat==='운영 기준'),PR=P.filter(p=>!STD.in
 // 대표 프로젝트: [글 id, 이미지, 전, 후, 숫자 설명]. 첫 화면에만 크게 나온다
 const TOP=[['billing','img/billing-2.jpg','12~15시간 →','2시간 이내','매달 하는 청구 작업'],['cs','img/cs-2.jpg','공유 시트에 자유롭게 작성 →','상담 915건','유형, 상태, 담당 부서별로 정리'],['flow','img/flow-top.jpg','68% →','약 51%','상담 전 이탈률 (전 25건, 후 700건 기준)']];
 $('count').textContent=`직접 만든 시스템부터 고객 가이드, 제품 개선까지 ${PR.length}개입니다.`;
-$('best').innerHTML=TOP.map(([id,src,a,b,c])=>{const p=P.find(p=>p.id===id);return `<a class="be" href="#${id}"><img src="${src}" alt=""><div><h3>${p.t}</h3><p>${p.s}</p><dl><dt>${a}</dt><dd>${b}<small>${c}</small></dd></dl><span class="more">${p.own} · 글 보기<i>→</i></span></div></a>`}).join('');
+$('best').innerHTML=TOP.map(([id,src,a,b,c])=>{const p=P.find(p=>p.id===id);return `<a class="be" href="#${id}"><img src="${src}" alt="" loading="lazy"><div><h3>${p.t}</h3><p>${p.s}</p><dl><dt>${a}</dt><dd>${b}<small>${c}</small></dd></dl><span class="more">${p.own} · 글 보기<i>→</i></span></div></a>`}).join('');
 const cats=['전체',...new Set(PR.map(p=>p.cat))];let cat='전체',view='';const pos={home:0,list:0};
 const doc=p=>new DOMParser().parseFromString(p.body,'text/html');
 // 표지: 지정한 사진이 있으면 그 사진, 없으면 본문의 첫 이미지를 어둡게 깐다. 직접 만든 에너닷 화면은 색을 살려 보여준다
 const cover=p=>{const [text,photo]=p.cover,d=doc(p),src=photo||d.querySelector('figure img')?.getAttribute('src');
-return `<div class="cv"><div class="bg${photo?' photo':p.co==='㈜에너닷'?' ui':''}" aria-hidden="true"><img src="${src}" alt=""></div><b>${text}</b></div>`};
+return `<div class="cv"><div class="bg${photo?' photo':p.co==='㈜에너닷'?' ui':''}" aria-hidden="true"><img src="${src}" alt="" loading="lazy"></div><b>${text}</b></div>`};
 const rest=PR.filter(p=>!TOP.some(t=>t[0]===p.id));
 $('all').innerHTML=`<div aria-hidden="true">${[...rest,...STD].slice(0,9).map(cover).join('')}</div><p><strong>프로젝트가 ${rest.length}개 더 있습니다</strong><span class="pill">프로젝트 ${PR.length}개 모두 보기</span></p>`;
 // 화면 아래에 있는 것만 숨겨 두었다가 들어올 때 한 번 보여준다
